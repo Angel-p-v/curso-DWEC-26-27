@@ -19,6 +19,9 @@ const booksUl = createBookUl();
 const bookForm = createFormBook();
 const resumen = createParagraphResumen();
 
+const storageMessage = document.createElement("p");
+storageMessage.setAttribute("role", "status");
+
 // declracion de funciones
 function render(): void {
   const maxBooks = state.books.length;
@@ -88,5 +91,5 @@ bookForm.addEventListener("submit", (event) => {
 
 
 // inicio de la aplicacion 
-divApp.append(title, inputSearch, bookForm, resumen, booksUl);
+divApp.append(title, inputSearch, bookForm, storageMessage, resumen, booksUl);
 render();
