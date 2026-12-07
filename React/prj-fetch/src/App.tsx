@@ -1,5 +1,12 @@
+import MovieList from "./components/MovieList";
+
 function App() {
-  return <div>Estoy en app</div>;
+  return (
+    <div>
+      <h1>App de peliculas</h1>
+      <MovieList />
+    </div>
+  );
 }
 
 export default App;
