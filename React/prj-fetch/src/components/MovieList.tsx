@@ -1,37 +1,36 @@
-// listar o tener un listado de todas las peliculas
-
-import { useEffect, useState } from "react";
 import type { Movie } from "../type/movie";
-import { getMovies } from "../services/moviesApi";
+import MovieCard from "./MovieCard";
 
-function MovieList() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await getMovies();
-        if (Array.isArray(data)) setMovies(data);
-      } catch {
-        throw new Error("Error al recibir las pelis");
-      }
-    };
-    fetchData();
-  }, []);
+type MovieListProps = {
+  movies: Movie[];
+  onSelect: (id: number) => void;
+  onDelete: (id: number) => void;
+};
 
+function MovieList({ movies, onSelect, onDelete }: MovieListProps) {
   return (
-    <div>
-      <h2>Listado de Películas</h2>
+    <section>
+      <search>
+        <form>
+          <div>
+            <label>Buscar por titulo</label>
+            <input id="q" name="q" type="search" />
+          </div>
+          <button type="submit">Buscar</button>
+        </form>
+      </search>
+      <p>{movies.length}</p>
       <ul>
-        {movies.map((movie) => (
-          <li key={movie.id}>
-            <h3>{movie.title}</h3>
-            <p>{movie.overview}</p>
-            <p>Fecha de estreno: {movie.release_date}</p>
-            <p>Voto: {movie.vote_average}</p>
-          </li>
+        {movies.slice(0, 2).map((movie) => (
+          <MovieCard
+            key={movie.id}
+            movie={movie}
+            onSelect={onSelect}
+            onDelete={onDelete}
+          />
         ))}
       </ul>
-    </div>
+    </section>
   );
 }
 
